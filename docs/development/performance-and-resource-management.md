@@ -73,6 +73,16 @@ released after an error, on cancellation and when the application closes.
   `core/transcription/temp_sweep.py` removes after a crash, and delete the
   copy when its playback or use ends. `winzapp_tools/temp_file_sites.py` lists
   functions that create a temporary and never remove one.
+- A component that creates files meant to be thrown away (cache, download,
+  staging, extraction, a copy for another program) names, in the same change,
+  its owner, its folder, its lifetime and who removes it after a crash. A
+  leftover in the system temporary folder joins the shared sweeps
+  (`update_temp_sweep.py`, `core/transcription/temp_sweep.py`): they decide
+  what is stale, and the Storage manager's Leftovers tab
+  (`core/storage_manager/leftovers.py`) measures and removes exactly that by
+  calling their finders, so no second list of prefixes or ages exists. A
+  location that holds user data or the only copy of something is a Storage
+  manager category with its own protections, never a sweep.
 - Windows handles, GDI and USER objects are resources too: a window, dialog or
   bitmap created per action is destroyed with its action.
 - Never "fix" growth with `gc.collect()`, trimming the working set or similar;
